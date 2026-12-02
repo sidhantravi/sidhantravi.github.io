@@ -1578,6 +1578,7 @@ body.is-booted .hero__name {
 }
 
 .mini-project {
+  position: relative;
   padding: var(--space-20) var(--space-16);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -1819,4 +1820,22 @@ a.skill-chip {
    reads correctly (was inheriting the dark navy base). */
 [data-color-scheme="light"] .nav__menu::before {
   background: rgba(255, 255, 255, 1);
+}
+/* Mini-project cards: same pointer-glare glare as .card (the JS glow
+   system was updated to track .mini-project in GLOW_TARGETS). */
+.mini-project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--glow-x) var(--glow-y),
+    rgba(var(--glow-tint), calc(var(--glow-opacity) * var(--glow-core))) 0%,
+    rgba(var(--glow-tint), calc(var(--glow-opacity) * var(--glow-mid))) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+  pointer-events: none;
+  z-index: 1;
 }

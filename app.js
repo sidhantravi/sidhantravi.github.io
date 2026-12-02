@@ -94,6 +94,9 @@ class PortfolioApp {
         const headerHeight =
           document.querySelector(".header")?.offsetHeight || 0;
         window.scrollTo(0, Math.max(0, target.offsetTop - headerHeight - 20));
+        // Landing complete: clean the address bar back to the bare
+        // domain - arriving via /#about should leave no trace.
+        history.replaceState(null, "", location.pathname);
       })
     );
   }
@@ -361,7 +364,7 @@ setupKeyboardShortcuts() {
   /* ---------------- Pointer glow (all cards + buttons) ---------------- */
 
   static get GLOW_TARGETS() {
-    return ".card, .pointer-glow-btn, .social-link";
+    return ".card, .mini-project, .pointer-glow-btn, .social-link";
   }
 
   setupPointerGlow() {
@@ -504,6 +507,8 @@ setupKeyboardShortcuts() {
         if (href.length < 2) return;
         e.preventDefault();
         this.smoothScrollTo(href === "#home" ? "body" : href);
+        // Keep the address bar clean: same-page anchors never belong in it.
+        history.replaceState(null, "", location.pathname);
       });
     });
   }
