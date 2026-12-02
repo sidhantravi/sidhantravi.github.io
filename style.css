@@ -25,7 +25,7 @@
   --orb-fill-2: rgba(186, 172, 240, 0.22);
   --orb-border: rgba(255, 255, 255, 0.30);
   --nav-bg: rgba(13, 17, 23, 0.62);
-  --menu-bg: rgba(13, 17, 23, 0.90);
+  --menu-bg: rgba(13, 17, 23, 0.97);
   --btn-primary-bg: rgba(255, 255, 255, 0.94);
   --btn-primary-text: #101826;
   --btn-primary-hover: #ffffff;
@@ -104,7 +104,7 @@
   --orb-fill-2: rgba(126, 112, 186, 0.22);
   --orb-border: rgba(255, 255, 255, 0.85);
   --nav-bg: rgba(238, 240, 244, 0.62);
-  --menu-bg: rgba(255, 255, 255, 0.90);
+  --menu-bg: rgba(255, 255, 255, 0.96);
   --btn-primary-bg: #1c2a3a;
   --btn-primary-text: #f4f7fa;
   --btn-primary-hover: #2a3c50;
@@ -1765,10 +1765,16 @@ a.skill-chip {
   }
 }
 
+/* Near-opaque menu: live backdrop blur is pointless (nothing shows
+   through) and it was the per-frame GPU cost stuttering the open
+   animation. Removed -> compositor-only transform/opacity animation. */
 @media (max-width: 768px) {
   .nav__menu {
     background: var(--menu-bg);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    will-change: transform, opacity;
+    transition: transform 0.32s var(--ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)),
+                opacity 0.28s cubic-bezier(0.25, 1, 0.5, 1);
   }
 }
