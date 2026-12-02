@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | Sidhant Ravi</title>
+    <meta name="description" content="Research by Sidhant Ravi - Beyond Isolated Metrics: Survey of Modern System Profiling Tools.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Research - Sidhant Ravi">
+    <meta property="og:description" content="Beyond Isolated Metrics - a survey of modern system profiling tools and the case for adaptive, correlation-driven analysis.">
+    <meta property="og:url" content="https://sidhantravi.com/research.html">
+    <meta property="og:image" content="https://sidhantravi.com/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            var t = localStorage.getItem('sr-theme');
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-color-scheme', t);
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <div class="aurora" aria-hidden="true">
+        <div class="aurora__blob aurora__blob--1"></div>
+        <div class="aurora__blob aurora__blob--2"></div>
+        <div class="aurora__blob aurora__blob--3"></div>
+        <div class="aurora__blob aurora__blob--4"></div>
+        <div class="aurora__blob aurora__blob--5"></div>
+        <div class="aurora__blob aurora__blob--6"></div>
+    </div>
+
+    <div class="orbs-container" id="orbsContainer" aria-hidden="true">
+        <div class="orbs-layer-1" id="orbsLayer1"></div>
+        <div class="orbs-layer-2" id="orbsLayer2"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav__logo">
+                <a href="index.html" class="logo-link"><span class="logo-text">SR</span></a>
+            </div>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="index.html" class="nav__link">Home</a></li>
+                <li><a href="index.html#about" class="nav__link">About</a></li>
+                <li><a href="index.html#skills" class="nav__link">Skills</a></li>
+                <li><a href="index.html#education" class="nav__link">Education</a></li>
+                <li><a href="index.html#projects" class="nav__link">Projects</a></li>
+                <li><a href="research.html" class="nav__link">Research</a></li>
+                <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="theme-icon sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="kbd-hint" aria-hidden="true">T</span>
+                </button>
+                <button class="nav__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <section class="section" id="research-overview">
+            <div class="container">
+                <h2 class="section__title animate-slide-up">Research</h2>
+                <article class="card research-card animate-fade-up">
+                    <span class="research-card__status">Ongoing</span>
+                    <h3 class="research-card__title">Beyond Isolated Metrics</h3>
+                    <p class="research-card__subtitle">Survey of Modern System Profiling Tools</p>
+                    <p class="research-card__desc">An ongoing survey of modern system profiling tools
+                    and analysis approaches. Full abstract, methodology and findings will be published here once the paper is out.</p>
+                    <a class="project-card__link" href="ifalna.html">
+                        Related project: Ifalna
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="app.js"></script>
+</body>
+</html>

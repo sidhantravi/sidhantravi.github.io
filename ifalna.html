@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ifalna - Real-time System Profiler | Sidhant Ravi</title>
+    <meta name="description" content="Ifalna - a C++ real-time system profiler with a fluid Qt/QML front-end. Live CPU, GPU, disk and network metrics through acrylic panels and sparklines.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ifalna - Real-time System Profiler">
+    <meta property="og:description" content="A C++ system profiler with a fluid Qt/QML front-end. Live CPU, GPU, disk and network metrics through acrylic panels.">
+    <meta property="og:url" content="https://sidhantravi.com/ifalna.html">
+    <meta property="og:image" content="https://sidhantravi.com/images/og-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        try {
+            var t = localStorage.getItem('sr-theme');
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-color-scheme', t);
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <div class="aurora" aria-hidden="true">
+        <div class="aurora__blob aurora__blob--1"></div>
+        <div class="aurora__blob aurora__blob--2"></div>
+        <div class="aurora__blob aurora__blob--3"></div>
+        <div class="aurora__blob aurora__blob--4"></div>
+        <div class="aurora__blob aurora__blob--5"></div>
+        <div class="aurora__blob aurora__blob--6"></div>
+    </div>
+
+    <div class="orbs-container" id="orbsContainer" aria-hidden="true">
+        <div class="orbs-layer-1" id="orbsLayer1"></div>
+        <div class="orbs-layer-2" id="orbsLayer2"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav__logo">
+                <a href="index.html" class="logo-link"><span class="logo-text">SR</span></a>
+            </div>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="index.html" class="nav__link">Home</a></li>
+                <li><a href="index.html#about" class="nav__link">About</a></li>
+                <li><a href="index.html#skills" class="nav__link">Skills</a></li>
+                <li><a href="index.html#education" class="nav__link">Education</a></li>
+                <li><a href="index.html#projects" class="nav__link">Projects</a></li>
+                <li><a href="research.html" class="nav__link">Research</a></li>
+                <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="theme-icon sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="kbd-hint" aria-hidden="true">T</span>
+                </button>
+                <button class="nav__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <section class="section" id="ifalna-hero">
+            <div class="container">
+                <h2 class="section__title animate-slide-up">Ifalna</h2>
+                <div class="card info-card animate-fade-up">
+                    <img class="detail-hero-img" loading="lazy" src="images/ifalna-hero.webp" alt="Ifalna CPU page - live metrics, sparklines and per-core utilization">
+                    <p class="detail-tagline">Real-time system profiler - built in C++, rendered with Qt/QML</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ifalna-about">
+            <div class="container">
+                <h2 class="section__title animate-slide-up">Why It Exists</h2>
+                <div class="card info-card animate-fade-up">
+                    <p>Most system monitors either drown you in raw numbers or hide
+                    everything behind cartoonish gauges. Ifalna lives in the middle:
+                    a native, lightweight profiler that shows CPU, GPU, memory, disk
+                    and network behaviour the way it actually feels - live and flowing</p>
+                    <p style="margin-bottom: 0;">It grew out of a simple frustration:
+                    wanting to watch what a game or a build process does to the whole
+                    machine, at once, without firing up five different tools.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ifalna-tech">
+            <div class="container">
+                <h2 class="section__title animate-slide-up">Under The Hood</h2>
+                <div class="card info-card animate-fade-up">
+                    <p><strong>Core:</strong> C++ with platform-native metric
+                    collection - a low-overhead sampling engine designed so the
+                    profiler never becomes the workload</p>
+                    <p><strong>Front-end:</strong> Qt 6 / QML, with an
+                    acrylic-style dark UI: rounded metric cards, live sparklines,
+                    right-to-left scrolling graphs, and careful attention to
+                    staying fluid at 60fps even while every metric updates</p>
+                    <p><strong>GPU metrics:</strong> NVIDIA NVML integration for
+                    per-GPU utilization, memory and clocks</p>
+                    <p style="margin-bottom: 0;"><strong>Persistence:</strong>
+                    SQLite-backed component database, initialized from an
+                    init.sql schema</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ifalna-links">
+            <div class="container">
+                <h2 class="section__title animate-slide-up">Links</h2>
+                <div class="social-links animate-fade-up" style="justify-content: center;">
+                    <a class="social-link" href="https://github.com/sidhantravi/ifalna" target="_blank" rel="noopener">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55C20.22 21.38 23.5 17.08 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"/>
+                        </svg>
+                        Source on GitHub
+                    </a>
+                    <a class="social-link" href="index.html#contact">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        Contact Me
+                    </a>
+                </div>
+                <p class="footer-note">© 2026 Sidhant Ravi</p>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="app.js"></script>
+</body>
+</html>
