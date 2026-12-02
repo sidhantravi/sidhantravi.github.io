@@ -1815,3 +1815,8 @@ a.skill-chip {
       radial-gradient(ellipse 60% 120% at 50% 100%, rgba(125, 211, 252, 0.30), transparent 60%);
   }
 }
+/* Light-mode menu underlay: white opaque base so the light aurora
+   reads correctly (was inheriting the dark navy base). */
+[data-color-scheme="light"] .nav__menu::before {
+  background: rgba(255, 255, 255, 1);
+}

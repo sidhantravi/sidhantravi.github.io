@@ -71,6 +71,30 @@ class PortfolioApp {
 
     sections.forEach((s) => early.observe(s));
   }
+  /* ---------------- Accurate hash landing (cross-page anchors) ----------------
+     Arriving at /#projects from a subpage: the browser anchors the jump
+     before content-visibility sections have real sizes (offscreen ones
+     are 900px placeholders), so every offset below them is wrong and
+     the visitor lands mid-section. Fix: render ALL sections first, then
+     re-anchor once layout is real. */
+  setupHashLanding() {
+    if (!location.hash || location.hash.length < 2) return;
+    const target = document.querySelector(location.hash);
+    if (!target) return;
+
+    document
+      .querySelectorAll(".section")
+      .forEach((s) => s.classList.add("is-near"));
+
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const headerHeight =
+          document.querySelector(".header")?.offsetHeight || 0;
+        window.scrollTo(0, Math.max(0, target.offsetTop - headerHeight - 20));
+      })
+    );
+  }
+
   init() {
     this.setupTheme();
     this.setupThemeToggle();
@@ -93,6 +117,7 @@ class PortfolioApp {
     this.setupPerformanceGuards();
     this.setupScrollFreeze();
     this.setupSectionPrerender();
+    this.setupHashLanding();
   }
 
   /* ---------------- Theme engine ---------------- */
@@ -431,7 +456,12 @@ setupKeyboardShortcuts() {
     // and glides at the display's refresh rate; a JS rAF animation does
     // not. Falls through to the custom easing only on pointer devices.
     if (window.matchMedia("(pointer: coarse)").matches) {
+      this._autoScrolling = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        this._autoScrolling = false;
+        window.dispatchEvent(new Event("scroll"));
+      }, 700);
       return;
     }
 
@@ -445,12 +475,18 @@ setupKeyboardShortcuts() {
     const easeInOutQuart = (t) =>
       t < 0.5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t;
 
+    this._autoScrolling = true;
     const step = (now) => {
       if (start === null) start = now;
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       window.scrollTo(0, startPosition + distance * easeInOutQuart(progress));
-      if (elapsed < duration) requestAnimationFrame(step);
+      if (elapsed < duration) {
+        requestAnimationFrame(step);
+      } else {
+        this._autoScrolling = false;
+        window.dispatchEvent(new Event("scroll"));
+      }
     };
 
     requestAnimationFrame(step);
@@ -579,6 +615,9 @@ setupKeyboardShortcuts() {
     if (![...links].some((l) => (l.getAttribute("href") || "").startsWith("#"))) return;
 
     const pick = () => {
+      // While an automated smooth-scroll is in flight the viewport sweeps
+      // past intermediate sections - do not underline them mid-flight.
+      if (this._autoScrolling) return;
       const probe = window.pageYOffset + window.innerHeight * 0.35;
       let currentId = sections[0].id;
 
