@@ -1839,3 +1839,10 @@ a.skill-chip {
   pointer-events: none;
   z-index: 1;
 }
+/* The missing reveal gate: the main cards turn their glare on via
+   :hover::after opacity flip - the mini cards had the glare layer
+   but never the rule that unlocks it, so it sat at opacity 0. */
+.mini-project:hover::after {
+  opacity: 1;
+  transition: opacity 0.25s ease-out;
+}
