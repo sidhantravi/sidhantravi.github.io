@@ -427,6 +427,14 @@ setupKeyboardShortcuts() {
       return;
     }
 
+    // Touch devices: browser-native smooth scroll runs on the compositor
+    // and glides at the display's refresh rate; a JS rAF animation does
+    // not. Falls through to the custom easing only on pointer devices.
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
     const headerHeight = document.querySelector(".header")?.offsetHeight || 0;
     const targetPosition = target.offsetTop - headerHeight - 20;
     const startPosition = window.pageYOffset;
@@ -689,8 +697,14 @@ setupKeyboardShortcuts() {
   /* ---------------- Performance guards ---------------- */
 
   setupPerformanceGuards() {
+    // Only rebuild orbs on real resizes (orientation change / window resize).
+    // Mobile browsers fire "resize" whenever the URL bar hides/shows during
+    // scrolling; rebuilding orbs then restarts every animation mid-scroll.
     let resizeTimer;
+    let lastWidth = window.innerWidth;
     window.addEventListener("resize", () => {
+      if (window.innerWidth === lastWidth) return; // height-only change: URL bar
+      lastWidth = window.innerWidth;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => this.createFloatingOrbs(), 250);
     });
