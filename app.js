@@ -35,6 +35,9 @@ class PortfolioApp {
   /* ---------------- Scroll-freeze experiment (d) ---------------- */
   setupScrollFreeze() {
     if (this.prefersReducedMotion) return;
+    // Touch devices: freezing orbs mid-flight during slow continuous
+    // touch-scrolling looks like the bubbles dying - keep them alive.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     let scrollTimer = null;
     window.addEventListener(
       "scroll",
@@ -542,6 +545,9 @@ setupKeyboardShortcuts() {
 
   setupParallaxEffects() {
     if (this.prefersReducedMotion) return;
+    // Touch devices: screen-fixed orbs; parallax drift against touch
+    // scrolling reads as downward sinking, especially in the hero.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const layer1 = document.getElementById("orbsLayer1");
     const layer2 = document.getElementById("orbsLayer2");
