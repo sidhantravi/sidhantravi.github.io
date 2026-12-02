@@ -1765,16 +1765,53 @@ a.skill-chip {
   }
 }
 
-/* Near-opaque menu: live backdrop blur is pointless (nothing shows
-   through) and it was the per-frame GPU cost stuttering the open
-   animation. Removed -> compositor-only transform/opacity animation. */
+/* Menu frost v3: visually identical frost to the header bar (same
+   --nav-bg tint + 16px blur + saturate 150%), but with backdrop
+   isolation: page content scrolled beneath the menu is masked by an
+   opaque under-layer, while the aurora/orbs - which sit ABOVE the
+   content mask but BELOW the menu frost - remain visible through it.
+   The ::before under-lay paints an opaque base inside the menu only. */
 @media (max-width: 768px) {
   .nav__menu {
-    background: var(--menu-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: var(--nav-bg);
     will-change: transform, opacity;
-    transition: transform 0.32s var(--ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)),
+    transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1),
                 opacity 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+}
+/* Menu-frost backdrop isolation: since backdrop-filter cannot select
+   WHAT it blurs, we hide the page content behind the menu with an
+   opaque panel (::before) and re-create the aurora look above it
+   (::after) so the frost has colorful gradients to blur - matching
+   the header's look exactly, with zero page text visible. */
+@media (max-width: 768px) {
+  .nav__menu {
+    position: fixed;
+  }
+  .nav__menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--menu-bg-solid, rgba(13, 17, 23, 1));
+  }
+  .nav__menu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 120% at 20% 0%, rgba(99, 102, 241, 0.32), transparent 60%),
+      radial-gradient(ellipse 70% 100% at 80% 40%, rgba(139, 92, 246, 0.30), transparent 60%),
+      radial-gradient(ellipse 60% 100% at 50% 100%, rgba(58, 148, 200, 0.26), transparent 60%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  [data-color-scheme="light"] .nav__menu::after {
+    background:
+      radial-gradient(ellipse 80% 120% at 20% 0%, rgba(129, 140, 248, 0.38), transparent 60%),
+      radial-gradient(ellipse 70% 100% at 80% 40%, rgba(167, 139, 250, 0.34), transparent 60%),
+      radial-gradient(ellipse 60% 120% at 50% 100%, rgba(125, 211, 252, 0.30), transparent 60%);
   }
 }

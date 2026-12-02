@@ -566,11 +566,12 @@ setupKeyboardShortcuts() {
     if (!links.length || !sections.length) return;
 
     // Cross-page links: underline whichever page the visitor is on
-    const page = location.pathname.split("/").pop() || "index.html";
+    const page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "") || "index";
     links.forEach((l) => {
       const href = l.getAttribute("href") || "";
       if (href && !href.includes("#")) {
-        l.classList.toggle("nav__link--active", href === page);
+        const clean = href.replace(/^\/+/, "").replace(/\.html$/, "");
+        l.classList.toggle("nav__link--active", clean === page);
       }
     });
 
@@ -649,7 +650,7 @@ setupKeyboardShortcuts() {
 
     logo.addEventListener("click", (e) => {
       const href = logo.closest("a")?.getAttribute("href") || "";
-      const page = location.pathname.split("/").pop() || "index.html";
+      const page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "") || "index";
 
       if (href === "index.html" && page === "index.html") {
         e.preventDefault();
