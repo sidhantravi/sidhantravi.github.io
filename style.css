@@ -994,6 +994,11 @@ img {
 .animate-stagger-up.animate-in > *:nth-child(2) { animation-delay: 0.15s; }
 .animate-stagger-up.animate-in > *:nth-child(3) { animation-delay: 0.25s; }
 .animate-stagger-up.animate-in > *:nth-child(4) { animation-delay: 0.35s; }
+.animate-stagger-up.animate-in > *:nth-child(5) { animation-delay: 0.45s; }
+.animate-stagger-up.animate-in > *:nth-child(6) { animation-delay: 0.55s; }
+.animate-stagger-up.animate-in > *:nth-child(7) { animation-delay: 0.65s; }
+.animate-stagger-up.animate-in > *:nth-child(8) { animation-delay: 0.75s; }
+.animate-stagger-up.animate-in > *:nth-child(9) { animation-delay: 0.85s; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
